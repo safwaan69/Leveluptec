@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level Uptec Consultancy - About Us</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@1,2,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/microtip@0.2.2/microtip.css">
+<script src="https://code.iconify.design/1/1.0.7/iconify.min.js"></script>
+<style>
+/* ===== BASE / NAV / HAMBURGER ===== */
+body { margin: 0; font-family: 'Poppins', sans-serif; background: #fff; color: #4a4a4a; overflow-x: hidden; }
+.navbar { z-index: 2000; background: transparent; }
+.hamburger { width: 30px; height: 22px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; position: relative; z-index: 2100; }
+.hamburger span { height: 3px; width: 100%; background: rgb(255, 255, 255); border-radius: 2px; transition: 0.4s ease; }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translateY(9px); background: rgb(255, 255, 255); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translateY(-9px); background: rgb(255, 255, 255); }
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1000; display: flex; flex-direction: column; transform: translateY(-100%); transition: transform 0.5s ease; pointer-events: none; }
+.overlay.active { transform: translateY(0); pointer-events: auto; }
+.menu-item { flex: 1; display: flex; align-items: center; justify-content: center; background-color: var(--bg-color); transform: translateY(-100%); transition: transform 0.6s ease; }
+.menu-item a { font-size: 2rem; color: white; text-decoration: none; font-weight: 600; letter-spacing: 2px; }
+.menu-item.show { transform: translateY(0); }
+.hero-section { width: 100%; height: 100vh; position: relative; }
+.hero-image { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 768px) { .navbar .logo { font-size: 1rem !important; margin-top: -8px !important; line-height: 1.2 !important; } }
+.navbar .logo { color: white !important; }
+/* ===== HERO ===== */
+.hero-section { position: relative; height: 50vh; background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #ffffff; font-family: 'Roboto', sans-serif; text-align: center; overflow: hidden; }
+.hero-content { max-width: 800px; padding: 20px; }
+.hero-headline { font-size: 3rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4); }
+.hero-description { font-size: 1.1rem; font-weight: 400; line-height: 1.6; max-width: 600px; margin: 0 auto; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); }
+.scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 2; }
+.scroll-indicator span { display: block; width: 22px; height: 38px; border: 2px solid #ffffff; border-radius: 20px; position: relative; }
+.scroll-indicator span::after { content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; background: #ffffff; border-radius: 50%; animation: scroll 1.5s infinite; }
+@keyframes scroll { 0% { opacity: 0; transform: translate(-50%, 0); } 50% { opacity: 1; transform: translate(-50%, 12px); } 100% { opacity: 0; transform: translate(-50%, 24px); } }
+@media (max-width: 768px) { .hero-section { background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600'); } .hero-content { padding: 15px; max-width: 90%; } .hero-headline { font-size: 2rem; margin-bottom: 10px; line-height: 1.3; } .hero-description { font-size: 0.95rem; max-width: 85%; } .scroll-indicator { bottom: 20px; } .scroll-indicator span { width: 18px; height: 32px; } .scroll-indicator span::after { width: 4px; height: 4px; } }
+@media (max-width: 576px) { .hero-content { padding: 10px; } .hero-headline { font-size: 1.6rem; } .hero-description { font-size: 0.85rem; line-height: 1.5; } .scroll-indicator { bottom: 15px; } }
+/* ===== ABOUT SECTION (top) ===== */
+.about-section { padding: 80px 0; background: linear-gradient(135deg, #ffffff, #e9ecef); position: relative; overflow: hidden; cursor: pointer; }
+.about-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center; background-size: cover; opacity: 0.1; z-index: 0; }
+.about-section::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(to bottom, transparent 0, rgba(255, 215, 0, 0.05) 1px); opacity: 0.5; z-index: 0; }
+.about-section:hover { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="#ffd700" stroke="#1a2a44" stroke-width="2"/></svg>'), pointer; }
+.about-section__container { position: relative; z-index: 1; }
+.about-section__card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 12px; border: 1px solid rgba(255, 215, 0, 0.2); padding: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.about-section__card:hover { transform: scale(1.02); box-shadow: 0 12px 40px rgba(255, 215, 0, 0.2); }
+.about-section__heading { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 800; color: #2c3e50; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1.5px; position: relative; opacity: 0; animation: about-section__fadeInTitle 1s ease-in-out forwards; }
+.about-section__heading::after { content: ''; display: block; margin: 20px auto 0; width: 100px; height: 2px; background: #ffd700; border-radius: 1px; opacity: 0; animation: about-section__drawDivider 1s ease-in-out 0.5s forwards; }
+.about-section__heading::before { content: ''; position: absolute; top: -20px; left: 0; width: 100%; height: 2px; background: #ffd700; transform: scaleX(0); transition: transform 0.3s ease; }
+.about-section__card:hover .about-section__heading::before { transform: scaleX(1); }
+@keyframes about-section__fadeInTitle { 0% { opacity: 0; transform: translateY(-20px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes about-section__drawDivider { 0% { width: 0; opacity: 1; } 100% { width: 100px; opacity: 1; } }
+.about-section__text { font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: #34495e; line-height: 1.8; margin-bottom: 30px; overflow: visible; white-space: normal; position: relative; transition: background 0.3s ease; }
+.about-section__text:hover { background: linear-gradient(to right, #ffd700, transparent); }
+.about-section__buttons .btn { font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; text-transform: uppercase; padding: 12px 30px; border-radius: 50px; margin-right: 15px; margin-bottom: 15px; border: none; display: inline-flex; align-items: center; gap: 8px; transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+.about-section__btn-call-us { background: linear-gradient(90deg, #3498db, #1abc9c); color: #ffffff; }
+.about-section__btn-whatsapp { background: linear-gradient(90deg, #25d366, #20bf55); color: #ffffff; }
+.about-section__btn-call-us:hover, .about-section__btn-whatsapp:hover { background: linear-gradient(90deg, #1abc9c, #ffd700); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); animation: about-section__buttonPulse 1.5s infinite; }
+.about-section__icon { transition: transform 0.3s ease, stroke 0.3s ease; }
+.about-section__btn-call-us:hover .about-section__icon, .about-section__btn-whatsapp:hover .about-section__icon { transform: scale(1.2); stroke: #ffd700; }
+@keyframes about-section__buttonPulse { 0% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); } 50% { box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4); } 100% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); } }
+.about-section__image img { width: 70%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 15px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); transition: transform 0.5s ease; }
+.about-section__image:hover img { transform: perspective(1000px) rotateY(5deg); }
+.about-section__progress { display: none; width: 200px; height: 4px; background: #e6e6e6; margin: 20px auto 0; border-radius: 2px; }
+.about-section__progress-bar { width: 0; height: 100%; background: linear-gradient(to right, #1abc9c, #ffd700); transition: width 2s ease; animation: about-section__progressPulse 2s ease-in-out infinite; }
+@keyframes about-section__progressPulse { 0%, 100% { box-shadow: 0 0 5px rgba(26, 188, 156, 0.3); } 50% { box-shadow: 0 0 15px rgba(26, 188, 156, 0.5); } }
+@media (min-width: 769px) { .about-section__progress { display: block; } }
+@media (max-width: 991px) { .about-section__heading { font-size: 2.2rem; } .about-section__text { font-size: 1rem; } .about-section__image img { margin-top: 30px; display: block; margin-left: auto; margin-right: auto; } }
+@media (max-width: 768px) { .about-section { padding: 40px 0; } .about-section__card { padding: 15px; } .about-section__heading { font-size: 2rem; } .about-section__text { font-size: 0.9rem; line-height: 1.6; white-space: normal; animation: none; } .about-section__buttons .btn { padding: 10px 20px; font-size: 0.9rem; width: 100%; margin-right: 0; } .about-section__buttons .btn:first-child { margin-bottom: 15px; } .about-section__image img { width: 100%; height: auto; aspect-ratio: 4/3; margin: 20px auto; opacity: 0; animation: about-section__fadeInImage 1s ease-in-out forwards; } @keyframes about-section__fadeInImage { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } } }
+@media (max-width: 576px) { .about-section__heading { font-size: 1.8rem; } .about-section__text { font-size: 0.85rem; } .about-section__buttons .btn { padding: 8px 15px; font-size: 0.8rem; } }
+/* ===== TEAM TITLE ===== */
+.project-title-section { display: flex; justify-content: center; align-items: center; text-align: center; height: auto; min-height: 0; padding: 70px 20px 10px; background: #fff; }
+.project-title { font-weight: 300; font-size: clamp(3rem, 10vw, 6rem) !important; font-family: 'Inter', sans-serif !important; letter-spacing: 4px; line-height: 1.1; text-transform: uppercase; position: relative; }
+.project-title::before { content: ''; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); width: 100px; height: 4px; background: linear-gradient(90deg, #ffffff, #9ca3af); border-radius: 2px; }
+.project-title::after { content: ''; position: absolute; left: 50%; top: -12px; transform: translateX(-50%); width: 60px; height: 2px; background: #d1d5db; border-radius: 1px; }
+@media (max-width: 768px) { .project-title { font-size: clamp(2rem, 12vw, 4rem); letter-spacing: 2px; } .project-title::before { width: 60px; height: 3px; bottom: -8px; } .project-title::after { width: 40px; height: 2px; top: -8px; } }
+/* ===== TEAM CARDS ===== */
+:root { --bg: #ffffff; --text: #000000; --accent: #000000; --radius: 2.5rem; --shadow: 0 0.4rem 2rem rgba(255, 255, 255, 0.05); --anim: cubic-bezier(0, 0, 0.25, 1); --microtip-font-size: 11px; --microtip-transition-easing: var(--anim); --microtip-transition-duration: 0.3s; }
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: "Switzer", sans-serif; box-sizing: border-box; }
+*::selection { background: rgba(255, 0, 50, 0.3); }
+[aria-label][role~="tooltip"]::after { border-radius: var(--radius); }
+[aria-label][role~="tooltip"]::before { display: none; }
+.profile-cards-dark-section { background: #fff; color: #0f2338; padding: 1rem 0 4rem; width: 100%; }
+a { text-decoration: none; }
+.cards * { color: white !important; }
+.card-button-call * { color: var(--accent) !important; }
+.handle { color: black !important; }
+.cards { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; max-width: 70%; margin: 0 auto; width: 100%; }
+.card-wrap { position: relative; width: calc(25% - 2rem); margin: 1rem; }
+.card { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; height: 22rem; width: 14rem; min-height: 22rem; min-width: 14rem; max-height: 22rem; max-width: 14rem; margin: 0; padding: 1rem; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 0 10px rgba(255, 255, 255, 0.1); border-radius: var(--radius); position: relative; opacity: 0; transition: opacity 0.4s var(--anim), transform 0.3s var(--anim); }
+.card-filter { position: absolute; height: 100%; width: 100%; left: 0; top: 0; background: rgba(255, 255, 255, 0.1); z-index: 9; pointer-events: none; backdrop-filter: blur(0.2rem); opacity: 0; transition: opacity 0.1s var(--anim); }
+.draggable--over .card { opacity: 0.5 !important; filter: blur(0.5rem) !important; transform: scale(0.8) !important; box-shadow: none; border: none; }
+.draggable-mirror { z-index: 99; opacity: 1; }
+.draggable-mirror .card { transform: scale(0.98) rotate(5deg); }
+.draggable-mirror .card-filter { opacity: 1; }
+.card-bg { position: absolute; top: 0; left: 0; height: 100%; width: 100%; z-index: -1; pointer-events: none; user-select: none; object-fit: cover; object-position: center; }
+.card-content { position: relative; z-index: 3; padding: 0 0.25rem; }
+.card-status { margin: 0.25rem 0; display: flex; justify-content: center; align-items: center; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(0.5rem); width: 5rem; height: 1.5rem; border-radius: var(--radius); position: absolute; top: 1rem; left: 1rem; pointer-events: none; user-select: none; transform: none; }
+.card-status-dot { height: 0.3rem; width: 0.3rem; border-radius: 50%; position: relative; display: flex; justify-content: center; align-items: center; margin-right: 0.75rem; }
+@keyframes pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(3); opacity: 0; } }
+.card-status-dot:after { content: ""; height: 100%; width: 100%; background: inherit; border-radius: 50%; animation: pulse 1s var(--anim) infinite; }
+.card-status-dot.online { background: mediumseagreen; }
+.card-status-dot.offline { background: grey; }
+.card-status-dot.offline:after { animation: none; }
+.card-status-text { font-size: 0.7rem; opacity: 0.75; }
+.card-handle { background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(0.1rem); border-radius: var(--radius); position: absolute; top: 1rem; right: 1rem; height: 2.5rem; width: 2.5rem; border-radius: 50%; display: flex; justify-content: center; align-items: center; transform: none; }
+.card-handle-tip { display: flex; justify-content: center; align-items: center; height: 100%; width: 100%; }
+.handle { width: 100%; height: 1.25rem; color: black; }
+.card-name-wrap { width: 100%; display: flex; align-items: center; margin: 0.75rem 0; }
+.card-name { font-size: 1.25rem; font-weight: 700; margin-right: 0.5rem; }
+.card-verification { font-size: 1.25rem; color: var(--bg); filter: drop-shadow(0 0 0.5rem var(--accent)); }
+.card-tags { display: flex; align-items: center; flex-flow: row; margin: 0.5rem 0; }
+.card-tag { display: flex; justify-content: center; align-items: center; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(0.5rem); padding: 0.3rem 0.5rem; border-radius: var(--radius); font-size: 0.75rem; margin-right: 0.5rem; pointer-events: none; }
+.card-tag-icon { margin-right: 0.25rem; }
+.card-rating-text { display: flex; justify-content: center; align-items: center; }
+.card-rating-star { font-size: 0.5rem; }
+.card-rating-stars { display: flex; justify-content: center; align-items: center; }
+.card-description { font-size: 0.8rem; line-height: 1.6; font-weight: 300; margin: 0.5rem 0 1rem 0; opacity: 0; }
+.card-button { padding: 0.3rem 0.3rem 0.3rem 0.5rem; border-radius: var(--radius); background: rgba(255, 255, 255, 0.2); color: var(--bg); display: flex; justify-content: space-between; align-items: center; }
+.card-button-call { background: var(--bg); min-height: 2.5rem; min-width: 2.5rem; border-radius: 50%; color: var(--accent); display: flex; justify-content: center; align-items: center; text-align: center; box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5); }
+.card-button-text { margin-left: 0.5rem; font-weight: 500; letter-spacing: -0.02rem; word-spacing: 0.05rem; font-size: 0.85rem; }
+.card-button-call-icon { display: flex; justify-content: center; align-items: center; text-align: center; width: 100%; font-size: 1.2rem; }
+.card-fade { position: absolute; bottom: 0; left: 0; height: 20rem; width: 100%; z-index: 0; opacity: 0.75; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1)); pointer-events: none; }
+.card-role { display: inline-block; font-weight: 800; font-size: 0.9rem; color: #ffffff; text-transform: uppercase; letter-spacing: 0.05rem; margin-bottom: 0.3rem; text-shadow: 0 0 10px rgba(255, 255, 255, 0.4); border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding-bottom: 0.1rem; }
+@media (max-width: 768px) {
+.cards { max-width: 100%; padding: 0; margin-top: 2rem; }
+.card-wrap { width: calc(50% - 1.2rem); margin: 0.6rem; }
+.card { height: 16rem; width: 100%; min-height: 16rem; min-width: 100%; max-height: 16rem; max-width: 100%; padding: 0.75rem; }
+.card-name-wrap { margin: 0.1rem 0; }
+.card-name { font-size: 1rem; margin-top: 0.15rem; }
+.card-verification, .card-status { transform: scale(0.8); top: 0.5rem; left: 0.5rem; }
+.card-handle { transform: scale(0.8); right: 0.5rem; top: 0.5rem; }
+.card-handle-tip, .card-verification { transform: none; }
+.card-tags { margin: 0.2rem 0; }
+.card-tag { font-size: 0.6rem; padding: 0.1rem 0.3rem; margin-right: 0.3rem; }
+.card-description { font-size: 0.65rem; line-height: 1.3; margin: 0.2rem 0 0.4rem 0; opacity: 0.7; }
+.card-button { padding: 0.2rem 0.2rem 0.2rem 0.4rem; }
+.card-button-text { font-size: 0.75rem; margin-left: 0.4rem; }
+.card-button-call { min-height: 2.1rem; min-width: 2.1rem; }
+.card-button-call-icon { font-size: 0.9rem; }
+.card-role { font-size: 0.75rem; margin-bottom: 0.2rem; }
+}
+@media (max-width: 420px) { .card-wrap { width: calc(50% - 1rem); margin: 0.5rem; } }
+@media (max-width: 480px) { .card { height: 15rem; } .card-name { font-size: 0.9rem; } .card-name-wrap { margin: 0; } .card-tags { margin: 0.1rem 0; } .card-tag { font-size: 0.55rem; } .card-rating-text { font-size: 0.5rem !important; } .card-description { font-size: 0.6rem !important; line-height: 1.25 !important; margin: 0.1rem 0 0.4rem 0 !important; opacity: 0.7; } .card-button-text { font-size: 0.7rem; } }
+@media (max-width: 375px) { .card { height: 14rem; padding: 0.5rem; } .card-content { transform: scale(0.95); transform-origin: bottom left; padding-bottom: 0.2rem; } .card-name { font-size: 0.85rem; } .card-tag { font-size: 0.5rem; padding: 0.05rem 0.2rem; } .card-description { font-size: 0.55rem !important; line-height: 1.2 !important; margin: 0.05rem 0 0.3rem 0 !important; opacity: 0.7; } .card-rating-text { font-size: 0.45rem !important; } .card-button-text { font-size: 0.65rem; } .card-button-call { min-height: 2rem; min-width: 2rem; } }
+/* ===== FOOTER ===== */
+.footer { background: #1d1d1d; color: #fff; padding: 60px 30px 20px; font-family: 'Poppins', sans-serif; }
+.footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1400px; margin: auto; gap: 40px; }
+.footer-left { flex: 1 1 300px; }
+.footer-logo { max-width: 220px; margin-bottom: 20px; }
+.footer-left p { font-size: 14px; line-height: 1.8; color: #ccc; }
+.footer-links { flex: 1 1 200px; }
+.footer-links h4 { color: #fff; font-weight: 600; margin-bottom: 20px; font-size: 16px; }
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links ul li { margin: 8px 0; }
+.footer-links ul li a { color: #ccc; text-decoration: none; transition: color 0.3s; }
+.footer-links ul li a:hover { color: #ff9900; }
+.footer-newsletter { flex: 1 1 250px; }
+.footer-newsletter h4 { font-size: 16px; margin-bottom: 15px; }
+.newsletter-box { display: flex; margin-bottom: 20px; max-width: 100%; flex-wrap: wrap; }
+@media (max-width: 576px) { .newsletter-box input { width: 100%; border-radius: 3px 3px 0 0; margin-bottom: 10px; } .newsletter-box button { width: 100%; border-radius: 0 0 3px 3px; } }
+.newsletter-box input { flex: 1; padding: 10px; border: none; border-radius: 3px 0 0 3px; outline: none; }
+.newsletter-box button { background: #ff9900; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 0 3px 3px 0; font-weight: bold; }
+.newsletter-box button:hover { background: #e58000; }
+.social-icons { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px; }
+.social-icons a { color: #ccc; font-size: 20px; transition: color 0.3s; }
+.social-icons a:hover { color: #ff9900; }
+.footer-bottom { text-align: center; margin-top: 50px; font-size: 13px; color: #ffffff; border-top: 1px solid #333; padding-top: 20px; }
+.footer-bottom, .footer-bottom p { color: #ffffff !important; }
+</style>
+<style>
+:root{--footer-bg:#d9dde3;--ink-primary:#0f2338;--accent:#b8864b}
+.navbar{background:linear-gradient(to bottom,rgba(12,27,42,.55),transparent)!important}
+.navbar.scrolled{background:rgba(249,247,243,.92)!important;backdrop-filter:blur(12px);box-shadow:0 2px 18px rgba(15,35,56,.12)}
+.navbar.scrolled .logo{color:var(--ink-primary)!important}
+.hamburger{border:0;background:transparent;padding:0}
+.hamburger:not(.active) span:nth-child(1){background:#b3432c!important}
+.hamburger:not(.active) span:nth-child(2){background:#487c6a!important}
+.hamburger:not(.active) span:nth-child(3){background:#1f244e!important}
+.hamburger.active span,.hamburger.active span:nth-child(1),.hamburger.active span:nth-child(3){background:#0f2338!important}
+.overlay{background:transparent}.menu-item{background-color:var(--bg-color)!important}.menu-item a{text-decoration:none!important}
+.about-section__heading,.section-title,.project-title,.services-title,.contact-title{font-family:"Playfair Display",serif!important;font-size:clamp(2rem,3.2vw,2.5rem)!important;font-weight:700!important;line-height:1.15!important;text-align:center!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink-primary)!important}
+.about-section__heading,.section-title,.project-title,.services-title,.contact-title{position:relative;padding-bottom:22px}
+.about-section__heading::before,.section-title::before,.project-title::before,.services-title::before,.contact-title::before,.about-section__heading::after,.section-title::after,.project-title::after,.services-title::after,.contact-title::after{content:none!important}
+.about-section__heading::after,.section-title::after,.project-title::after,.services-title::after,.contact-title::after{content:""!important;display:block!important;position:absolute!important;left:50%!important;bottom:0!important;width:58px!important;height:2px!important;background:var(--accent)!important;transform:translateX(-50%)!important}
+.footer{background:var(--footer-bg)!important;color:#263238!important}
+.footer,.footer-container,.footer-left,.footer-links,.footer-newsletter,.footer-bottom{text-align:center!important}
+.footer-left p,.footer-links h4,.footer-links ul li a,.footer-newsletter h4,.social-icons a,.footer-bottom,.footer-bottom p,.footer-bottom a{color:#263238!important;text-decoration:none!important}
+.footer-left p,.footer-links ul,.footer-bottom p{margin-left:auto!important;margin-right:auto!important}.newsletter-box,.social-icons{justify-content:center}
+.social-fixed a{text-decoration:none!important;color:#fff!important}
+.about-section{cursor:default!important}
+.about-section:hover{cursor:default!important}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar fixed-top px-4 py-3 justify-content-between align-items-center">
+<div class="logo fw-bold fs-4 text-success">Level Uptec Consultancy</div>
+<button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="overlay"><span></span><span></span><span></span></button>
+</nav>
+<div class="overlay" id="overlay">
+<div class="menu-item" style="--bg-color: #555;"><a href="index.html">Home Page</a></div>
+<div class="menu-item" style="--bg-color: #b3432c;"><a href="about.html">About Us</a></div>
+<div class="menu-item" style="--bg-color: #1f244e;"><a href="service.html">Our Services</a></div>
+<div class="menu-item" style="--bg-color: #487c6a;"><a href="project.html">Our Projects</a></div>
+<div class="menu-item" style="--bg-color: #9c7b45;"><a href="contact.html">Contact Us</a></div>
+</div>
+
+<!-- Hero -->
+<section class="hero-section" aria-labelledby="hero-headline">
+<div class="hero-content">
+<h1 class="hero-headline" id="hero-headline">About Us</h1>
+<p class="hero-description">“We are a trusted consultancy dedicated to providing expert guidance.”</p>
+</div>
+<div class="scroll-indicator"><span></span></div>
+</section>
+
+<!-- About Section 1 -->
+<section class="about-section" id="about">
+<div class="container about-section__container">
+<div class="row align-items-center">
+<div class="col-lg-6 col-md-12">
+<div class="about-section__card">
+<h2 class="about-section__heading">About Our Company</h2>
+<p class="about-section__text" data-animate>Welcome to Level Uptec Consultancy, where innovation meets expertise. We are a dedicated team of professionals committed to elevating your business to new heights. Our services are tailored to meet your unique needs, offering cutting-edge solutions in technology and consultancy.</p>
+<div class="about-section__buttons">
+<a href="tel:6005450615" class="btn about-section__btn-call-us"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" class="about-section__icon"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Us</a>
+<a href="https://wa.me/qr/WEEU7EQMUOM4G1" class="btn about-section__btn-whatsapp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" class="about-section__icon"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp Us</a>
+</div>
+</div>
+</div>
+<div class="col-lg-6 col-md-12 about-section__image" data-animate"><img src="https://i.ibb.co/sdVMYFN4/Whats-App-Image-2025-08-30-at-18-21-17-08ba4a00.jpg" alt="Company Image"></div>
+</div>
+<div class="about-section__progress d-md-block"><div class="about-section__progress-bar"></div></div>
+</div>
+</section>
+
+<!-- Team title -->
+<section class="project-title-section">
+<h2 class="project-title">Our Team Members</h2>
+</section>
+
+<!-- Team cards -->
+<div class="profile-cards-dark-section">
+<section class="cards">
+<div class="card-wrap"><div class="card"><div class="card-filter"></div><img src="https://i.ibb.co/bjvbhGzc/Gemini-Generated-Image-gwfb1fgwfb1fgwfb.png" alt="bg" class="card-bg"><div class="card-status"><div class="card-status-dot online"></div><div class="card-status-text">Online</div></div><div class="card-handle grab"><div class="card-handle-tip" aria-label="Drag" data-microtip-position="left" role="tooltip"><span class="iconify handle" data-icon="ic:outline-drag-indicator"></span></div></div><div class="card-content"><div class="card-name-wrap"><div class="card-name">Rehan</div><div class="card-verfied" aria-label="Verified" data-microtip-position="right" role="tooltip"><span class="card-verification iconify" data-icon="si:verified-fill"></span></div></div><div class="card-tags"><div class="card-tag"><div class="card-rating-text">4.9</div><div class="card-rating-stars"><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span></div></div><div class="card-tag"><span class="iconify card-tag-icon" data-icon="line-md:account"></span><div class="card-rating-text">3.1 K</div></div></div><div class="card-description"><span class="card-role">Lead Architect</span><br>turning raw concepts into detailed 2D floor plans and elevations using AutoCAD.</div><div class="card-button pointer"><div class="card-button-text pointer">Get In Touch</div><div class="card-button-call pointer"><span class="card-button-call-icon iconify pointer" data-icon="line-md:phone-call-loop"></span></div></div></div><div class="card-fade"></div></div></div>
+<div class="card-wrap"><div class="card"><div class="card-filter"></div><img src="https://i.ibb.co/bjvbhGzc/Gemini-Generated-Image-gwfb1fgwfb1fgwfb.png" alt="bg" class="card-bg"><div class="card-status"><div class="card-status-dot online"></div><div class="card-status-text">Online</div></div><div class="card-handle grab"><div class="card-handle-tip" aria-label="Drag" data-microtip-position="left" role="tooltip"><span class="iconify handle" data-icon="ic:outline-drag-indicator"></span></div></div><div class="card-content"><div class="card-name-wrap"><div class="card-name">Suhail Bhat</div><div class="card-verfied" aria-label="Verified" data-microtip-position="right" role="tooltip"><span class="card-verification iconify" data-icon="si:verified-fill"></span></div></div><div class="card-tags"><div class="card-tag"><div class="card-rating-text">4.8</div><div class="card-rating-stars"><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span></div></div><div class="card-tag"><span class="iconify card-tag-icon" data-icon="line-md:account"></span><div class="card-rating-text">2.4 K</div></div></div><div class="card-description"><span class="card-role">Structural Engineer</span><br>ensuring stability using Revit for 3D modeling and analysis.</div><div class="card-button pointer"><div class="card-button-text pointer">Get In Touch</div><div class="card-button-call pointer"><span class="card-button-call-icon iconify pointer" data-icon="line-md:phone-call-loop"></span></div></div></div><div class="card-fade"></div></div></div>
+<div class="card-wrap"><div class="card"><div class="card-filter"></div><img src="https://i.ibb.co/bjvbhGzc/Gemini-Generated-Image-gwfb1fgwfb1fgwfb.png" alt="bg" class="card-bg"><div class="card-status"><div class="card-status-dot offline"></div><div class="card-status-text">Offline</div></div><div class="card-handle grab"><div class="card-handle-tip" aria-label="Drag" data-microtip-position="left" role="tooltip"><span class="iconify handle" data-icon="ic:outline-drag-indicator"></span></div></div><div class="card-content"><div class="card-name-wrap"><div class="card-name">Irfan Majeed</div><div class="card-verfied" aria-label="Verified" data-microtip-position="right" role="tooltip"><span class="card-verification iconify" data-icon="si:verified-fill"></span></div></div><div class="card-tags"><div class="card-tag"><div class="card-rating-text">5.0</div><div class="card-rating-stars"><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span></div></div><div class="card-tag"><span class="iconify card-tag-icon" data-icon="line-md:account"></span><div class="card-rating-text">1.7 K</div></div></div><div class="card-description"><span class="card-role">3D Visualization</span><br>crafting photorealistic renders and immersive walkthroughs using SketchUp.</div><div class="card-button pointer"><div class="card-button-text pointer">Get In Touch</div><div class="card-button-call pointer"><span class="card-button-call-icon iconify pointer" data-icon="line-md:phone-call-loop"></span></div></div></div><div class="card-fade"></div></div></div>
+<div class="card-wrap"><div class="card"><div class="card-filter"></div><img src="https://i.ibb.co/bjvbhGzc/Gemini-Generated-Image-gwfb1fgwfb1fgwfb.png" alt="bg" class="card-bg"><div class="card-status"><div class="card-status-dot online"></div><div class="card-status-text">Online</div></div><div class="card-handle grab"><div class="card-handle-tip" aria-label="Drag" data-microtip-position="left" role="tooltip"><span class="iconify handle" data-icon="ic:outline-drag-indicator"></span></div></div><div class="card-content"><div class="card-name-wrap"><div class="card-name">Aisha Khan</div><div class="card-verfied" aria-label="Verified" data-microtip-position="right" role="tooltip"><span class="card-verification iconify" data-icon="si:verified-fill"></span></div></div><div class="card-tags"><div class="card-tag"><div class="card-rating-text">4.7</div><div class="card-rating-stars"><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled"></span><span class="iconify card-rating-star" data-icon="line-md:star-filled-half"></span></div></div><div class="card-tag"><span class="iconify card-tag-icon" data-icon="line-md:account"></span><div class="card-rating-text">2.9 K</div></div></div><div class="card-description"><span class="card-role">Interior Designer</span><br>blending aesthetics with functionality to create modern, ergonomic living spaces.</div><div class="card-button pointer"><div class="card-button-text pointer">Get In Touch</div><div class="card-button-call pointer"><span class="card-button-call-icon iconify pointer" data-icon="line-md:phone-call-loop"></span></div></div></div><div class="card-fade"></div></div></div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-container">
+<div class="footer-left">
+<img src="https://i.ibb.co/fdT6j9BT/Whats-App-Image-2025-08-30-at-18-21-17-08ba4a00.png" alt="Level Uptec Consultancy logo" class="footer-logo">
+<p>WELCOME TO THE WORLD OF SIGNATURE STYLE ARCHITECTURE & INTERIORS BY LEVEL UPTEC CONSULTANCY.</p>
+</div>
+<div class="footer-links"><h4>QUICK LINKS</h4><ul><li><a href="#">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Our Services</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Blogs</a></li><li><a href="#">Testimonial</a></li><li><a href="#">Gallery</a></li></ul></div>
+<div class="footer-links"><h4>PROJECTS</h4><ul><li><a href="#">Architecture</a></li><li><a href="#">Interior</a></li><li><a href="#">Cultural Complexes</a></li></ul></div>
+<div class="footer-newsletter">
+<h4>NEWSLETTER</h4>
+<div class="newsletter-box"><input type="email" placeholder="Email Address*"><button>SEND</button></div>
+<div class="social-icons">
+<a href="https://www.linkedin.com/in/level-uptec-consultancy-18a081374?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin-in"></i></a>
+<a href="#"><i class="fab fa-pinterest-p"></i></a>
+<a href="https://youtube.com/@leveluptecconsultancy?si=6FT-G3ZwhslS2qML"><i class="fab fa-youtube"></i></a>
+<a href="https://www.instagram.com/leveluptec?igsh=MXE4cG5xNXJlZDJjMA=="><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="https://www.facebook.com/share/16KYLGiBtF/"><i class="fab fa-facebook-f"></i></a>
+<a href="https://wa.me/qr/WEEU7EQMUOM4G1"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 Level Uptec Consultancy - Architecture &amp; Interior Design Firm. All Rights Reserved.</p>
+<p>Website by Kashmir Web Works Team</p>
+</div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ===== HAMBURGER ===== */
+const hamburger = document.getElementById('hamburger');
+const overlay = document.getElementById('overlay');
+const menuItems = document.querySelectorAll('.menu-item');
+let isOpen = false;
+hamburger.addEventListener('click', () => {
+isOpen = !isOpen;
+hamburger.classList.toggle('active');
+overlay.classList.toggle('active');
+menuItems.forEach((item, index) => {
+setTimeout(() => { if (isOpen) item.classList.add('show'); else item.classList.remove('show'); }, index * 150);
+});
+});
+hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-controls','overlay');
+hamburger.addEventListener('click',()=>{hamburger.setAttribute('aria-expanded',String(isOpen));hamburger.setAttribute('aria-label',isOpen?'Close menu':'Open menu')});
+document.addEventListener('keydown',(event)=>{if(event.key==='Escape'&&isOpen){hamburger.click()}});
+const updateNavbar=()=>document.querySelector('.navbar')?.classList.toggle('scrolled',window.scrollY>60);
+window.addEventListener('scroll',updateNavbar,{passive:true});updateNavbar();
+/* ===== ABOUT SECTION 1 ===== */
+document.addEventListener('DOMContentLoaded', () => {
+const section = document.querySelector('.about-section');
+const progressBar = section.querySelector('.about-section__progress-bar');
+const animatedElements = section.querySelectorAll('[data-animate]');
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+if (progressBar) progressBar.style.width = '100%';
+animatedElements.forEach(el => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; });
+observer.unobserve(entry.target);
+}
+});
+}, { threshold: 0.3 });
+animatedElements.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 1s ease-in-out, transform 1s ease-in-out'; });
+const text = section.querySelector('.about-section__text');
+if (text) { text.addEventListener('mouseover', () => { text.style.background = 'linear-gradient(to right, #ffd700, transparent)'; }); text.addEventListener('mouseout', () => { text.style.background = 'none'; }); }
+observer.observe(section);
+});
+/* ===== TEAM CARDS (drag + motion) ===== */
+import("https://esm.sh/motion").then(({ animate, hover, press }) => {
+import("https://esm.sh/howler").then(({ Howl }) => {
+import("https://esm.sh/@shopify/draggable").then(({ Sortable, Plugins }) => {
+const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+let playAudio = true, ended = true, currentSound;
+const play = async (file, volume = 0.5, speed = 1) => {
+const context = new (AudioContext || webkitAudioContext)();
+await context.resume().catch(() => {});
+if (context.state === "suspended") return false;
+currentSound?.stop();
+ended = false;
+currentSound = new Howl({ src: [file], autoplay: playAudio, volume, rate: speed, onend: () => { ended = true; currentSound = null; } });
+return true;
+};
+const cards = document.querySelector(".cards");
+const sortable = new Sortable(cards, { draggable: ".card-wrap", handle: isTouchDevice ? null : ".card-handle", plugins: [Plugins.SortAnimation] });
+sortable.on("mirror:destroy", (e) => {
+e.cancel();
+const r = e.source.getBoundingClientRect();
+animate(e.mirror, { x: r.left, y: r.top, filter: "blur(2rem)", opacity: 0, scale: 0.5 }, { x: { duration: 0.3 }, y: { duration: 0.3 }, filter: { duration: 0.5 }, opacity: { duration: 0.5 }, scale: { duration: 0.5 }, onComplete: () => e.mirror.remove() });
+});
+sortable.on("sortable:start", () => { play("https://cdn.freesound.org/previews/582/582898_5965684-lq.mp3"); document.body.classList.add("grabbing"); });
+sortable.on("sortable:stop", (e) => {
+document.body.classList.remove("grabbing");
+play("https://cdn.freesound.org/previews/370/370962_5450487-lq.mp3");
+requestAnimationFrame(() => { animate(e.data.newContainer.children[e.data.newIndex], { scale: [1.1, 1] }, { type: "spring", stiffness: 200, damping: 10 }); });
+});
+[...cards.children].forEach((card, i) => {
+const bg = card.querySelector(".card-bg");
+const fade = card.querySelector(".card-fade");
+const button = card.querySelector(".card-button");
+const cardUI = card.querySelector(".card");
+const handle = card.querySelector(".card-handle");
+const name = card.querySelector(".card-name");
+const description = card.querySelector(".card-description");
+hover(card, () => { animate(fade, { opacity: 1 }); animate(button, { background: "#FF004D" }); return () => { animate(fade, { opacity: 0.75 }); animate(button, { background: "rgba(255, 255, 255, 0.2)" }); }; });
+animate(cardUI, { opacity: [0, 1], filter: ["blur(1rem)", "blur(0)"] }, { duration: 0.8, delay: i / 4 });
+animate(name, { y: [20, 0], opacity: [0, 1] }, { delay: i / 4 + 0.3 });
+animate(description, { y: [20, 0], opacity: [0, 0.4] }, { delay: i / 4 + 0.5 });
+animate(bg, { scale: [1, 1.2] }, { duration: 15, repeat: Infinity, repeatType: "reverse", ease: "linear" });
+press(button, () => { animate(button, { scale: 1.1 }); return () => animate(button, { scale: 1 }); });
+hover(handle, () => {
+animate(handle, { scale: 0.95 });
+animate(bg, { scale: 1.1 }, { type: "spring", stiffness: 50, damping: 10 });
+animate(card, { scale: 1.025 }, { type: "spring", stiffness: 100, damping: 10 });
+return () => {
+animate(card, { scale: 1 }, { type: "spring", stiffness: 100, damping: 10 });
+animate(handle, { scale: 1 });
+animate(bg, { scale: 1 }, { type: "spring", stiffness: 50, damping: 10 }).then(() => { animate(bg, { scale: [1, 1.2] }, { duration: 15, repeat: Infinity, repeatType: "reverse", ease: "linear" }); });
+};
+});
+});
+});
+});
+});
+</script>
+</body>
+</html>

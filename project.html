@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level Uptec Consultancy - Our Projects</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== BASE / NAV / HAMBURGER ===== */
+body { margin: 0; font-family: 'Poppins', sans-serif; background: #f8f9fa; }
+.navbar { z-index: 2000; background: transparent; }
+.hamburger { width: 30px; height: 22px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; position: relative; z-index: 2100; }
+.hamburger span { height: 3px; width: 100%; background: rgb(255, 255, 255); border-radius: 2px; transition: 0.4s ease; }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translateY(9px); background: rgb(255, 255, 255); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translateY(-9px); background: rgb(255, 255, 255); }
+.overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1000; display: flex; flex-direction: column; transform: translateY(-100%); transition: transform 0.5s ease; pointer-events: none; }
+.overlay.active { transform: translateY(0); pointer-events: auto; }
+.menu-item { flex: 1; display: flex; align-items: center; justify-content: center; background-color: var(--bg-color); transform: translateY(-100%); transition: transform 0.6s ease; }
+.menu-item a { font-size: 2rem; color: white; text-decoration: none; font-weight: 600; letter-spacing: 2px; }
+.menu-item.show { transform: translateY(0); }
+.hero-section { width: 100%; height: 100vh; position: relative; }
+.hero-image { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 768px) { .navbar .logo { font-size: 1rem !important; margin-top: -8px !important; line-height: 1.2 !important; } }
+.navbar .logo { color: white !important; }
+/* ===== HERO ===== */
+.hero-section { position: relative; height: 50vh; background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #ffffff; font-family: 'Roboto', sans-serif; text-align: center; overflow: hidden; }
+.hero-content { max-width: 800px; padding: 20px; }
+.hero-headline { font-size: 3rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4); }
+.hero-description { font-size: 1.1rem; font-weight: 400; line-height: 1.6; max-width: 600px; margin: 0 auto; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); }
+.scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 2; }
+.scroll-indicator span { display: block; width: 22px; height: 38px; border: 2px solid #ffffff; border-radius: 20px; position: relative; }
+.scroll-indicator span::after { content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; background: #ffffff; border-radius: 50%; animation: scroll 1.5s infinite; }
+@keyframes scroll { 0% { opacity: 0; transform: translate(-50%, 0); } 50% { opacity: 1; transform: translate(-50%, 12px); } 100% { opacity: 0; transform: translate(-50%, 24px); } }
+@media (max-width: 768px) { .hero-section { background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600'); } .hero-content { padding: 15px; max-width: 90%; } .hero-headline { font-size: 2rem; margin-bottom: 10px; line-height: 1.3; } .hero-description { font-size: 0.95rem; max-width: 85%; } .scroll-indicator { bottom: 20px; } .scroll-indicator span { width: 18px; height: 32px; } .scroll-indicator span::after { width: 4px; height: 4px; } }
+@media (max-width: 576px) { .hero-content { padding: 10px; } .hero-headline { font-size: 1.6rem; } .hero-description { font-size: 0.85rem; line-height: 1.5; } .scroll-indicator { bottom: 15px; } }
+/* ===== PROJECT TITLE ===== */
+.project-title-section { display: flex; justify-content: center; align-items: center; text-align: center; height: auto; min-height: 0; padding: 70px 20px 25px; background: #fff; }
+.project-title { font-weight: 300; font-size: clamp(3rem, 10vw, 6rem); letter-spacing: 4px; line-height: 1.1; text-transform: uppercase; position: relative; }
+.project-title::before { content: ''; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); width: 100px; height: 4px; background: linear-gradient(90deg, #4b5563, #9ca3af); border-radius: 2px; }
+.project-title::after { content: ''; position: absolute; left: 50%; top: -12px; transform: translateX(-50%); width: 60px; height: 2px; background: #d1d5db; border-radius: 1px; }
+@media (max-width: 768px) { .project-title { font-size: clamp(2rem, 12vw, 4rem); letter-spacing: 2px; } .project-title::before { width: 60px; height: 3px; bottom: -8px; } .project-title::after { width: 40px; height: 2px; top: -8px; } }
+/* ===== GALLERY ===== */
+:root { --thumb-width: 150px; --thumb-height: 180px; --main-slide-width: 580px; --gap-width: 20px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #fff; font-family: 'Inter', sans-serif; }
+.project-title-section { background: #fff; }
+.main-gallery-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1700px; margin: 0 auto; padding: 0 40px; background: #fff; }
+.gallery-container { position: relative; margin: 20px auto; width: 100%; max-width: 800px; height: 400px; background: #f5f5f5; box-shadow: 0 30px 50px #dbdbdb; border-radius: 20px; overflow: hidden; align-self: start; }
+.gallery-container .gallery-slide { border-radius: 20px; width: 100%; height: 100%; position: relative; }
+.gallery-item { background-image: var(--bg-url); width: var(--thumb-width); height: var(--thumb-height); position: absolute; top: 0; transform: none; border-radius: 20px; box-shadow: 0 10px 30px #505050; background-position: 50% 50%; background-size: cover; display: inline-block; transition: all 0.5s; }
+.gallery-slide .gallery-item:nth-child(1), .gallery-slide .gallery-item:nth-child(2) { top: 0; left: 0; transform: translate(0, 0); border-radius: 20px; width: var(--main-slide-width); height: 100%; transition: all .5s; }
+.gallery-slide .gallery-item:nth-child(3) { left: calc(100% - var(--thumb-width) - var(--gap-width)); top: var(--gap-width); width: var(--thumb-width); height: var(--thumb-height); opacity: 1; }
+.gallery-slide .gallery-item:nth-child(4) { left: calc(100% - var(--thumb-width) - var(--gap-width)); top: calc(2 * var(--gap-width) + var(--thumb-height)); width: var(--thumb-width); height: var(--thumb-height); opacity: 1; }
+.gallery-slide .gallery-item:nth-child(n + 5) { left: calc(100% + 50px); top: 0; opacity: 0; }
+.gallery-content { position: absolute; top: 50%; left: 100px; width: 300px; text-align: left; color: #eee; transform: translate(0, -50%); font-family: system-ui; display: none; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); }
+.gallery-slide .gallery-item:nth-child(2) .gallery-content { display: block; }
+.gallery-content .gallery-name { font-size: 40px; text-transform: uppercase; font-weight: bold; opacity: 0; animation: animate 1s ease-in-out 1 forwards; }
+.gallery-content .gallery-des { margin-top: 10px; margin-bottom: 20px; opacity: 0; animation: animate 1s ease-in-out 0.3s 1 forwards; }
+.gallery-content button { padding: 10px 20px; border: none; cursor: pointer; opacity: 0; border-radius: 10px; background-color: rgba(255, 255, 255, 0.673); transition: all 0.5s; animation: animate 1s ease-in-out 0.6s 1 forwards; color: #000; }
+.gallery-content button:hover { background-color: rgb(255, 255, 255); }
+@keyframes animate { from { opacity: 0; transform: translate(0, 100px); filter: blur(33px); } to { opacity: 1; transform: translate(0); filter: blur(0); } }
+.gallery-button-group { display: flex; flex-direction: row; gap: 20px; left: calc(var(--main-slide-width) / 2); transform: translateX(-50%); width: fit-content; align-items: center; position: absolute; bottom: 20px; z-index: 100; }
+.gallery-button-group button { width: 40px; height: 35px; border-radius: 8px; border: none; cursor: pointer; margin: 0 5px; border: 2px solid #000000bd; transition: 0.3s; background: rgba(255, 255, 255, 0.578); }
+.gallery-button-group button:hover, .gallery-button-group button:focus { color: #000000; border: 2px solid #ffffffbd; transform: scale(1.1); }
+.gallery-button-group button:active { transform: scale(1.02); }
+.next { padding: 0 0 0 3px; }
+.prev { padding: 0 3px 0 0; }
+@media screen and (max-width: 1650px) { :root { --main-slide-width: 65%; } .gallery-slide .gallery-item:nth-child(3) { left: calc(var(--main-slide-width) + var(--gap-width)); top: var(--gap-width); } .gallery-slide .gallery-item:nth-child(4) { left: calc(var(--main-slide-width) + var(--gap-width)); top: calc(2 * var(--gap-width) + var(--thumb-height)); } .gallery-slide .gallery-item:nth-child(n + 5) { left: calc(var(--main-slide-width) + var(--gap-width)); top: calc(100% + 50px); } }
+@media screen and (max-width: 1300px) { .main-gallery-wrapper { max-width: 1200px; gap: 20px; } }
+@media screen and (max-width: 768px) {
+.main-gallery-wrapper { grid-template-columns: 1fr; padding: 0 10px; gap: 0; }
+.gallery-container { width: 95vw; height: 60vh; min-height: 400px; margin: 50px auto; box-shadow: 0 10px 20px #dbdbdb; }
+:root { --thumb-width: 90px; --thumb-height: 110px; --gap-width: 5px; --main-slide-width: 100%; }
+.gallery-slide .gallery-item:nth-child(1), .gallery-slide .gallery-item:nth-child(2) { border-radius: 15px; width: 100%; height: 100%; }
+.gallery-item { width: var(--thumb-width); height: var(--thumb-height); border-radius: 15px; box-shadow: 0 5px 15px #505050; }
+.gallery-slide .gallery-item:nth-child(3) { left: calc(100% - 2 * var(--thumb-width) - var(--gap-width) - 5px); top: 20%; transform: none; }
+.gallery-slide .gallery-item:nth-child(4) { left: calc(100% - var(--thumb-width) - 5px); top: 20%; transform: none; }
+.gallery-slide .gallery-item:nth-child(n + 5) { left: 100%; opacity: 0; transform: none; }
+.gallery-content { display: none; left: 0; bottom: 0; top: unset; transform: none; width: 100%; text-align: left; padding: 15px 20px; background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0)); box-sizing: border-box; }
+.gallery-slide .gallery-item:nth-child(2) .gallery-content { display: block; }
+.gallery-content .gallery-name { font-size: 24px; margin-top: 0; }
+.gallery-content .gallery-des { font-size: 14px; margin-top: 5px; margin-bottom: 15px; }
+.gallery-content button { padding: 8px 15px; font-size: 14px; }
+.gallery-button-group { bottom: 15px; gap: 10px; left: 50%; transform: translateX(-50%); }
+.gallery-button-group button { width: 35px; height: 35px; }
+}
+/* ===== FOOTER ===== */
+.footer { background: #1d1d1d; color: #fff; padding: 60px 30px 20px; font-family: 'Poppins', sans-serif; }
+.footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1400px; margin: auto; gap: 40px; }
+.footer-left { flex: 1 1 300px; }
+.footer-logo { max-width: 220px; margin-bottom: 20px; }
+.footer-left p { font-size: 14px; line-height: 1.8; color: #ccc; }
+.footer-links { flex: 1 1 200px; }
+.footer-links h4 { color: #fff; font-weight: 600; margin-bottom: 20px; font-size: 16px; }
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links ul li { margin: 8px 0; }
+.footer-links ul li a { color: #ccc; text-decoration: none; transition: color 0.3s; }
+.footer-links ul li a:hover { color: #ff9900; }
+.footer-newsletter { flex: 1 1 250px; }
+.footer-newsletter h4 { font-size: 16px; margin-bottom: 15px; }
+.newsletter-box { display: flex; margin-bottom: 20px; max-width: 100%; flex-wrap: wrap; }
+@media (max-width: 576px) { .newsletter-box input { width: 100%; border-radius: 3px 3px 0 0; margin-bottom: 10px; } .newsletter-box button { width: 100%; border-radius: 0 0 3px 3px; } }
+.newsletter-box input { flex: 1; padding: 10px; border: none; border-radius: 3px 0 0 3px; outline: none; }
+.newsletter-box button { background: #ff9900; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 0 3px 3px 0; font-weight: bold; }
+.newsletter-box button:hover { background: #e58000; }
+.social-icons { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px; }
+.social-icons a { color: #ccc; font-size: 20px; transition: color 0.3s; }
+.social-icons a:hover { color: #ff9900; }
+.footer-bottom { text-align: center; margin-top: 50px; font-size: 13px; color: #ffffff; border-top: 1px solid #333; padding-top: 20px; }
+.footer-bottom, .footer-bottom p { color: #ffffff !important; }
+</style>
+<style>
+:root{--footer-bg:#d9dde3;--ink-primary:#0f2338;--accent:#b8864b}
+.navbar{background:linear-gradient(to bottom,rgba(12,27,42,.55),transparent)!important}
+.navbar.scrolled{background:rgba(249,247,243,.92)!important;backdrop-filter:blur(12px);box-shadow:0 2px 18px rgba(15,35,56,.12)}
+.navbar.scrolled .logo{color:var(--ink-primary)!important}
+.hamburger{border:0;background:transparent;padding:0}
+.hamburger:not(.active) span:nth-child(1){background:#b3432c!important}
+.hamburger:not(.active) span:nth-child(2){background:#487c6a!important}
+.hamburger:not(.active) span:nth-child(3){background:#1f244e!important}
+.hamburger.active span,.hamburger.active span:nth-child(1),.hamburger.active span:nth-child(3){background:#0f2338!important}
+.overlay{background:transparent}.menu-item{background-color:var(--bg-color)!important}.menu-item a{text-decoration:none!important}
+.project-title,.section-title,.contact-title,.services-title,.about-section__heading{font-family:"Playfair Display",serif!important;font-size:clamp(2rem,3.2vw,2.5rem)!important;font-weight:700!important;line-height:1.15!important;text-align:center!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink-primary)!important}
+.project-title,.section-title,.contact-title,.services-title,.about-section__heading{position:relative;padding-bottom:22px}
+.project-title::before,.section-title::before,.contact-title::before,.services-title::before,.about-section__heading::before,.project-title::after,.section-title::after,.contact-title::after,.services-title::after,.about-section__heading::after{content:none!important}
+.project-title::after,.section-title::after,.contact-title::after,.services-title::after,.about-section__heading::after{content:""!important;display:block!important;position:absolute!important;left:50%!important;bottom:0!important;width:58px!important;height:2px!important;background:var(--accent)!important;transform:translateX(-50%)!important}
+.footer{background:var(--footer-bg)!important;color:#263238!important}
+.footer,.footer-container,.footer-left,.footer-links,.footer-newsletter,.footer-bottom{text-align:center!important}
+.footer-left p,.footer-links h4,.footer-links ul li a,.footer-newsletter h4,.social-icons a,.footer-bottom,.footer-bottom p,.footer-bottom a{color:#263238!important;text-decoration:none!important}
+.footer-left p,.footer-links ul,.footer-bottom p{margin-left:auto!important;margin-right:auto!important}.newsletter-box,.social-icons{justify-content:center}
+.social-fixed a{text-decoration:none!important;color:#fff!important}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar fixed-top px-4 py-3 justify-content-between align-items-center">
+<div class="logo fw-bold fs-4 text-success">Level Uptec Consultancy</div>
+<button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="overlay"><span></span><span></span><span></span></button>
+</nav>
+<div class="overlay" id="overlay">
+<div class="menu-item" style="--bg-color: #555;"><a href="index.html">Home</a></div>
+<div class="menu-item" style="--bg-color: #b3432c;"><a href="about.html">About</a></div>
+<div class="menu-item" style="--bg-color: #1f244e;"><a href="service.html">Our Services</a></div>
+<div class="menu-item" style="--bg-color: #487c6a;"><a href="project.html">Our Projects</a></div>
+<div class="menu-item" style="--bg-color: #9c7b45;"><a href="contact.html">Contact Us</a></div>
+</div>
+
+<!-- Hero -->
+<section class="hero-section" aria-labelledby="hero-headline">
+<div class="hero-content">
+<h1 class="hero-headline" id="hero-headline">Our Projects</h1>
+<p class="hero-description">“Explore our projects that showcase innovation, quality, and a commitment to excellence.”</p>
+</div>
+<div class="scroll-indicator"><span></span></div>
+</section>
+
+<div style="height:5vh;"></div>
+
+<!-- Project Title -->
+<section class="project-title-section">
+<h1 class="project-title">Our Projects</h1>
+</section>
+
+<!-- Gallery Row 1 -->
+<div class="main-gallery-wrapper">
+<div class="gallery-container" id="slider-fixed-1">
+<div class="gallery-slide">
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/Jjh0qTFd/1.jpg');"><div class="gallery-content"><div class="gallery-name">3F HOUSE</div><div class="gallery-des">Experience the mystical Highlands under twilight skies and misty lochs.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/LdW6d9qR/2.jpg');"><div class="gallery-content"><div class="gallery-name">3F HOUSE</div><div class="gallery-des">Roof terrace for recreation or outdoor gatherings.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/8LCMPKqv/3.jpg');"><div class="gallery-content"><div class="gallery-name">3F HOUSE</div><div class="gallery-des">Energy-efficient windows and ventilation for sustainable living.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/YF1Gy9Q3/4.jpg');"><div class="gallery-content"><div class="gallery-name">3F HOUSE</div><div class="gallery-des">Designed for comfortable family living across three floors.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+</div>
+<div class="gallery-button-group"><button class="prev">◁</button><button class="next">▷</button></div>
+</div>
+<div class="gallery-container" id="slider-fixed-2">
+<div class="gallery-slide">
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/n8RVHM4x/5.jpg');"><div class="gallery-content"><div class="gallery-name">Residential Project</div><div class="gallery-des">Built with durable construction materials for long-lasting strength.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/JjkQZ4cG/6.jpg');"><div class="gallery-content"><div class="gallery-name">Residential Project</div><div class="gallery-des">Elegant exterior façade with modern architectural design.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/LhtNwtLP/7.jpg');"><div class="gallery-content"><div class="gallery-name">Residential Project</div><div class="gallery-des">Efficient layout maximizing usable space on each floor.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/2YjYT2nh/8.jpg');"><div class="gallery-content"><div class="gallery-name">Residential Project</div><div class="gallery-des">A stunning urban skyline view, showcasing modern architecture at dusk.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+</div>
+<div class="gallery-button-group"><button class="prev">◁</button><button class="next">▷</button></div>
+</div>
+</div>
+
+<!-- Gallery Row 2 -->
+<div class="main-gallery-wrapper">
+<div class="gallery-container" id="slider-fixed-3">
+<div class="gallery-slide">
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/VW94TDjP/9.jpg');"><div class="gallery-content"><div class="gallery-name">Housing Project</div><div class="gallery-des">Natural lighting incorporated throughout the building.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/C3ZRCqtX/10.jpg');"><div class="gallery-content"><div class="gallery-name">Housing Project</div><div class="gallery-des">Flexible interior spaces adaptable to different needs.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/0jnnyDsp/11.jpg');"><div class="gallery-content"><div class="gallery-name">Housing Project</div><div class="gallery-des">Safe and secure structure with attention to safety standards.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('https://i.ibb.co/QvfXDcWg/12.jpg');"><div class="gallery-content"><div class="gallery-name">Housing Project</div><div class="gallery-des">Incorporates energy efficiency and ventilation considerations.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+</div>
+<div class="gallery-button-group"><button class="prev">◁</button><button class="next">▷</button></div>
+</div>
+<div class="gallery-container" id="slider-fixed-4">
+<div class="gallery-slide">
+<div class="gallery-item" style="--bg-url: url('');"><div class="gallery-content"><div class="gallery-name">Dwelling Project</div><div class="gallery-des">Harmonious integration with surrounding landscape or environment.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('');"><div class="gallery-content"><div class="gallery-name">Dwelling Project</div><div class="gallery-des">The building is designed with a strong foundation and durable structure.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('');"><div class="gallery-content"><div class="gallery-name">Dwelling Project</div><div class="gallery-des">Large windows are included to ensure proper natural lighting throughout interiors.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+<div class="gallery-item" style="--bg-url: url('');"><div class="gallery-content"><div class="gallery-name">Dwelling Project</div><div class="gallery-des">Modern electrical and plumbing systems are installed for efficient daily usage.</div><a class="gallery-seeMore" target="_blank"><button>Discover</button></a></div></div>
+</div>
+<div class="gallery-button-group"><button class="prev">◁</button><button class="next">▷</button></div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-container">
+<div class="footer-left">
+<img src="https://i.ibb.co/fdT6j9BT/Whats-App-Image-2025-08-30-at-18-21-17-08ba4a00.png" alt="Level Uptec Consultancy logo" class="footer-logo">
+<p>WELCOME TO THE WORLD OF SIGNATURE STYLE ARCHITECTURE & INTERIORS BY LEVEL UPTEC CONSULTANCY.</p>
+</div>
+<div class="footer-links"><h4>QUICK LINKS</h4><ul><li><a href="#">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Our Services</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Blogs</a></li><li><a href="#">Testimonial</a></li><li><a href="#">Gallery</a></li></ul></div>
+<div class="footer-links"><h4>PROJECTS</h4><ul><li><a href="#">Architecture</a></li><li><a href="#">Interior</a></li><li><a href="#">Cultural Complexes</a></li></ul></div>
+<div class="footer-newsletter">
+<h4>NEWSLETTER</h4>
+<div class="newsletter-box"><input type="email" placeholder="Email Address*"><button>SEND</button></div>
+<div class="social-icons">
+<a href="https://www.linkedin.com/in/level-uptec-consultancy-18a081374?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin-in"></i></a>
+<a href="#"><i class="fab fa-pinterest-p"></i></a>
+<a href="https://youtube.com/@leveluptecconsultancy?si=6FT-G3ZwhslS2qML"><i class="fab fa-youtube"></i></a>
+<a href="https://www.instagram.com/leveluptec?igsh=MXE4cG5xNXJlZDJjMA=="><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="https://www.facebook.com/share/16KYLGiBtF/"><i class="fab fa-facebook-f"></i></a>
+<a href="https://wa.me/qr/WEEU7EQMUOM4G1"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 Level Uptec Consultancy - Architecture &amp; Interior Design Firm. All Rights Reserved.</p>
+<p>Website by Kashmir Web Works Team</p>
+</div>
+</footer>
+
+<script>
+/* ===== HAMBURGER ===== */
+const hamburger = document.getElementById('hamburger');
+const overlay = document.getElementById('overlay');
+const menuItems = document.querySelectorAll('.menu-item');
+let isOpen = false;
+hamburger.addEventListener('click', () => {
+isOpen = !isOpen;
+hamburger.classList.toggle('active');
+overlay.classList.toggle('active');
+menuItems.forEach((item, index) => {
+setTimeout(() => { if (isOpen) item.classList.add('show'); else item.classList.remove('show'); }, index * 150);
+});
+});
+hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-controls','overlay');
+hamburger.addEventListener('click',()=>{hamburger.setAttribute('aria-expanded',String(isOpen));hamburger.setAttribute('aria-label',isOpen?'Close menu':'Open menu')});
+document.addEventListener('keydown',(event)=>{if(event.key==='Escape'&&isOpen){hamburger.click()}});
+const updateNavbar=()=>document.querySelector('.navbar')?.classList.toggle('scrolled',window.scrollY>60);
+window.addEventListener('scroll',updateNavbar,{passive:true});updateNavbar();
+/* ===== GALLERY SLIDERS ===== */
+"use strict";
+const initGallerySlider = (containerId) => {
+const container = document.getElementById(containerId);
+if (!container) return;
+const nextButton = container.querySelector(".next");
+const prevButton = container.querySelector(".prev");
+const slideContainer = container.querySelector(".gallery-slide");
+if (!nextButton || !prevButton || !slideContainer) { console.error(`Missing elements for gallery slider: #${containerId}`); return; }
+const handleNext = () => { const items = slideContainer.querySelectorAll(".gallery-item"); if (items.length > 0) slideContainer.appendChild(items[0]); };
+const handlePrev = () => { const items = slideContainer.querySelectorAll(".gallery-item"); if (items.length > 0) slideContainer.prepend(items[items.length - 1]); };
+nextButton.addEventListener("click", handleNext);
+prevButton.addEventListener("click", handlePrev);
+let autoSlideInterval = null;
+const stopAutoSlide = () => { if (autoSlideInterval) { clearInterval(autoSlideInterval); autoSlideInterval = null; } };
+const startAutoSlide = () => { if (autoSlideInterval === null) autoSlideInterval = setInterval(handleNext, 3000); };
+startAutoSlide();
+nextButton.addEventListener("click", stopAutoSlide);
+prevButton.addEventListener("click", stopAutoSlide);
+};
+document.addEventListener('DOMContentLoaded', () => {
+initGallerySlider('slider-fixed-1');
+initGallerySlider('slider-fixed-2');
+initGallerySlider('slider-fixed-3');
+initGallerySlider('slider-fixed-4');
+});
+</script>
+</body>
+</html>
